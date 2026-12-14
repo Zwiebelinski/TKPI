@@ -1,0 +1,305 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5f0;
+    color: #242424;
+}
+
+header {
+    background: #c93424;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    font-weight: 900;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+main {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.index-card {
+    background: #242424;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #ffcc70;
+}
+
+#tkpi {
+    font-size: 100px;
+    font-weight: 900;
+    margin: 15px 0;
+    color: #ffcc70;
+}
+
+.entry-card,
+.entries-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+.entry-card p {
+    color: #777;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    background: #c93424;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a9271a;
+}
+
+.entry {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.entry:last-child {
+    border-bottom: none;
+}
+
+.entry button {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    #tkpi {
+        font-size: 75px;
+    }
+
+    .entry-card,
+    .entries-card {
+        padding: 22px;
+    }
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#auth-form button {
+    margin-top: 10px;
+}
+
+#register-button {
+    background: #333;
+}
+
+#register-button:hover {
+    background: #555;
+}
+
+#auth-message,
+#pizza-message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#logout-button {
+    background: #555;
+    margin-bottom: 30px;
+}
+
+
+.community-card {
+    background: #c93424;
+    margin-bottom: 25px;
+}
+
+.community-card .subtitle {
+    color: #ffdfaa;
+}
+
+#community-tkpi {
+    font-size: 85px;
+    font-weight: 900;
+    color: white;
+    margin: 15px 0;
+}
+
+#username {
+    font-size: 20px;
+    color: #c93424;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-rank {
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.leaderboard-score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #c93424;
+}
+
+
+#username-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#username-form button {
+    margin-top: 5px;
+}
+
+#username-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* Untere Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #e5e5e5;
+    padding: 10px 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+/* Einzelne Reiter */
+.nav-button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+/* Symbole */
+.nav-icon {
+    font-size: 21px;
+}
+
+/* Aktiver Reiter */
+.nav-button.active {
+    color: #222;
+    font-weight: bold;
+    background: transparent;
+}
+
+/* Platz für die feste Navigation */
+#app-section {
+    padding-bottom: 85px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    align-items: stretch;
+}
+
+.overview-grid .index-card {
+    margin: 0;
+    min-width: 0;
+}
+
+.pizza-type-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.overview-grid {
+    margin-bottom: 15px;
+}

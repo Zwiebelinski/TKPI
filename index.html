@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKPI – Der Tiefkühlpizzenindex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🍕 TKPI</h1>
+        <p>Der Tiefkühlpizzenindex - Tiefkühlpizzen sind doch kein Verbrechen!</p>
+    </header>
+
+    <main>
+
+        <!-- LOGIN UND REGISTRIERUNG -->
+        <section id="auth-section" class="entry-card">
+            <h2>Willkommen beim TKPI!</h2>
+            <p>Erstelle dein Konto oder melde dich an.</p>
+
+            <form id="auth-form">
+                <label for="email">E-Mail-Adresse</label>
+                <input type="email" id="email" placeholder="deine@email.de" required>
+
+                <label for="password">Passwort</label>
+                <input type="password" id="password" placeholder="Mindestens 6 Zeichen" minlength="6" required>
+
+                <button type="submit" id="login-button">
+                    Anmelden
+                </button>
+
+                <button type="button" id="register-button">
+                    Konto erstellen
+                </button>
+            </form>
+
+            <p id="auth-message" role="status"></p>
+        </section>
+
+
+        <!-- ANGEMELDETER BEREICH -->
+        <section id="app-section" hidden>
+
+            <!-- ANSICHT 1: ÜBERSICHT -->
+            <section id="overview-view" class="tab-view">
+
+                <div class="overview-grid">
+
+                    <section class="index-card community-card">
+                        <p class="subtitle">🌍 GRUPPEN-TKPI</p>
+                        <div id="community-tkpi">0</div>
+                        <p>Pizza-Einträge aller Nutzer in 30 Tagen</p>
+                    </section>
+
+                    <section class="index-card">
+                        <p class="subtitle">🍕 PIZZA-SORTEN</p>
+                        <p>Letzte 30 Tage</p>
+                        <div id="pizza-type-stats">
+                            Wird geladen ...
+                        </div>
+                    </section>
+
+                </div>
+
+                <section class="index-card">
+                    <p class="subtitle">🍕 DEIN PERSÖNLICHER TKPI</p>
+                    <div id="tkpi">0</div>
+                    <p>Deine Einträge in den letzten 30 Tagen</p>
+                </section>
+
+            </section>
+
+
+            <!-- ANSICHT 2: RANGLISTE -->
+            <section id="leaderboard-view" class="tab-view" hidden>
+
+                <section class="entries-card">
+                    <h2>🏆 TKPI-Rangliste</h2>
+                    <p>Wer hat in den letzten 30 Tagen am meisten Pizza gegessen?</p>
+
+                    <div id="leaderboard">
+                        Rangliste wird geladen ...
+                    </div>
+                </section>
+
+            </section>
+
+
+            <!-- ANSICHT 3: PROFIL -->
+            <section id="profile-view" class="tab-view" hidden>
+
+                <!-- BENUTZERPROFIL -->
+                <section class="entry-card">
+                    <h2>👤 Dein Profil</h2>
+
+                    <p>Dein aktueller Benutzername:</p>
+                    <strong id="username">Wird geladen ...</strong>
+
+                    <form id="username-form" style="margin-top: 20px;">
+                        <label for="username-input">
+                            Neuen Benutzernamen wählen
+                        </label>
+
+                        <input type="text" id="username-input" placeholder="Zum Beispiel PizzaKing" minlength="3"
+                            maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+
+                        <button type="submit">
+                            Benutzernamen speichern
+                        </button>
+                    </form>
+
+                    <p id="username-message" role="status"></p>
+                </section>
+
+
+                <!-- NEUE PIZZA EINTRAGEN -->
+                <section class="entry-card">
+                    <h2>🍕 Pizza gegessen?</h2>
+                    <p>Trage deinen Tiefkühlpizza-Konsum ein.</p>
+
+                    <form id="pizza-form">
+                        <label for="pizza-date">
+                            Wann hast du Pizza gegessen?
+                        </label>
+
+                        <input type="date" id="pizza-date" required>
+
+                        <label for="pizza-type">Welche Pizza hast du gegessen?</label>
+
+                        <select id="pizza-type" required>
+                            <option value="">Bitte auswählen</option>
+                            <option value="Salami">Salami</option>
+                            <option value="Funghi">Funghi</option>
+                            <option value="Spinaci">Spinaci</option>
+                            <option value="Tonno">Tonno</option>
+                            <option value="Hawaii">Hawaii</option>
+                            <option value="Quattro Formaggi">Quattro Formaggi</option>
+                            <option value="Pasta">Pasta</option>
+                            <option value="Mozzarella">Mozzarella</option>
+                            <option value="Vegetale">Vegetale</option>
+                            <option value="Sonstige">Sonstige</option>
+                        </select>
+
+                        <button type="submit">
+                            🍕 Eintrag hinzufügen
+                        </button>
+                    </form>
+
+                    <p id="pizza-message" role="status"></p>
+                </section>
+
+
+                <!-- LETZTE EINTRÄGE -->
+                <section class="entries-card">
+                    <h2>Deine letzten Einträge</h2>
+                    <div id="entries-list"></div>
+                </section>
+
+
+                <!-- ABMELDEN -->
+                <button type="button" id="logout-button">
+                    Abmelden
+                </button>
+
+            </section>
+
+
+            <!-- UNTERE NAVIGATION -->
+            <nav class="bottom-nav" aria-label="Hauptnavigation">
+
+                <button type="button" class="nav-button active" data-view="overview-view">
+                    <span class="nav-icon">🏠</span>
+                    <span>Übersicht</span>
+                </button>
+
+                <button type="button" class="nav-button" data-view="leaderboard-view">
+                    <span class="nav-icon">🏆</span>
+                    <span>Rangliste</span>
+                </button>
+
+                <button type="button" class="nav-button" data-view="profile-view">
+                    <span class="nav-icon">👤</span>
+                    <span>Profil</span>
+                </button>
+
+            </nav>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TKPI – Ein Index, der wirklich wichtig ist.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
